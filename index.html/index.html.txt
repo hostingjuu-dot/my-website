@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mpaji FX</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white font-sans">
+
+<!-- NAVBAR -->
+<nav class="flex justify-between items-center p-4 border-b border-gray-800">
+  <img src="https://drive.google.com/uc?export=view&id=1ZiMLzy020n71WTEVU0UgtBs8U74EKmnN" class="h-12">
+  <div class="space-x-4 text-sm">
+    <a href="#" class="hover:text-green-400">Home</a>
+    <a href="https://youtube.com/@mpajifx" class="hover:text-green-400">Learn Forex</a>
+    <a href="https://chat.whatsapp.com/I8DDXUSt7V0AUmo1XpwFav" class="hover:text-green-400">Signals</a>
+    <a href="#" class="hover:text-green-400">Live Trading</a>
+    <a href="https://portal.ingotbrokers.com/en/accounts/open-account/individual/eyJtdF9ncm91cF9zaGFyZWRfaWQiOjE2Mjg5fQ==" class="bg-green-500 px-4 py-2 rounded">Open Account</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative h-[85vh] flex items-center justify-center text-center">
+  <video autoplay loop muted class="absolute w-full h-full object-cover opacity-30">
+    <source src="https://drive.google.com/uc?export=view&id=1JGcxeOpE-tYV-Y8l73R06xcdU1EJFDe9" type="video/mp4">
+  </video>
+  <div class="relative z-10">
+    <h1 class="text-4xl md:text-6xl font-bold mb-4">Trade Smart with Mpaji FX</h1>
+    <p class="text-gray-300 max-w-xl mx-auto">Real education. Real strategies. Real results.</p>
+  </div>
+</section>
+
+<!-- LEAD FORM -->
+<section class="py-16 text-center bg-gray-900">
+  <h2 class="text-3xl font-bold mb-6">Start Your Trading Journey</h2>
+
+  <form id="leadForm" class="max-w-md mx-auto space-y-4">
+    <input id="email" placeholder="Enter your email" class="w-full p-3 rounded text-black" required>
+    <input id="phone" placeholder="Enter your phone" class="w-full p-3 rounded text-black" required>
+    <button class="bg-green-500 px-6 py-3 rounded w-full">Get Started</button>
+  </form>
+</section>
+
+<!-- TRADINGVIEW -->
+<section class="py-16 px-4 max-w-6xl mx-auto">
+  <h2 class="text-3xl font-bold mb-6 text-center">Live Market Charts</h2>
+  <iframe
+    src="https://s.tradingview.com/widgetembed/?symbol=FX:EURUSD&interval=60"
+    class="w-full h-[400px] border-0">
+  </iframe>
+</section>
+
+<!-- ABOUT -->
+<section class="py-16 px-4 max-w-5xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+  <img src="https://drive.google.com/uc?export=view&id=17GYRJYXIOtyRFVjkJfxC_POVciQSDxiR" class="rounded-lg">
+  <div>
+    <h2 class="text-3xl font-bold mb-4">About Mpaji FX</h2>
+    <p class="text-gray-400 mb-4">Founded by Aman Mdewa (PhD), a lecturer at UDSM with 8+ years experience.</p>
+    <p class="text-gray-400">Built to deliver real and practical Forex education.</p>
+  </div>
+</section>
+
+<!-- WHATSAPP BUTTON -->
+<a href="https://wa.me/255755146527" class="fixed bottom-5 right-5 bg-green-500 p-4 rounded-full shadow-lg">
+  💬
+</a>
+
+<!-- FOOTER -->
+<footer class="text-center text-gray-500 py-6 border-t border-gray-800">
+  <p>Contact: +255 755 146 527 | +255 716 299 399</p>
+  <p>© 2026 Mpaji FX</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+const form = document.getElementById("leadForm");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+
+  const WEBHOOK_URL = "PASTE_YOUR_GOOGLE_SCRIPT_URL_HERE";
+
+  try {
+    await fetch(WEBHOOK_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, phone })
+    });
+
+    const message = encodeURIComponent(`Hi Mpaji FX, I just signed up. My number is ${phone}`);
+    window.location.href = `https://wa.me/255755146527?text=${message}`;
+
+  } catch (err) {
+    alert("Something went wrong. Try again.");
+  }
+});
+</script>
+
+</body>
+</html>
